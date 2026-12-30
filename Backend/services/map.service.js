@@ -1,28 +1,51 @@
 const captainModel = require("../models/captain.model");
 
+async function getGeoapifyResults(endpoint, params) {
+  const apiKey = process.env.GEOAPIFY_API_KEY;
+  if (!apiKey) {
+    throw new Error("Geoapify API key is not configured");
+  }
+
+  const url = new URL(`https://api.geoapify.com/v1/geocode/${endpoint}`);
+  url.searchParams.set("format", "json");
+  url.searchParams.set("apiKey", apiKey);
+
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, value);
+  }
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Geoapify error: ${response.status}`);
+  }
+
+  const data = await response.json();
+  if (!Array.isArray(data.results)) {
+    throw new Error("Unexpected Geoapify response");
+  }
+
+  return data.results;
+}
+
 module.exports.getCoordinatesFromAddress = async (address) => {
   if (!address) {
     throw new Error("Address is required");
   }
 
-  const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
-
-  const response = await fetch(url, {
-    headers: {
-      'User-Agent': 'MyTestApp/1.0'
-    }
+  const results = await getGeoapifyResults("search", {
+    text: address,
+    limit: "1",
   });
+  const place = results[0];
 
-  const data = await response.json();
-
-  if (data.length > 0) {
-    return {
-      lat: parseFloat(data[0].lat),
-      lon: parseFloat(data[0].lon)
-    };
-  } else {
+  if (!place) {
     throw new Error("Address not found");
   }
+
+  return {
+    lat: Number(place.lat),
+    lon: Number(place.lon),
+  };
 };
 
 module.exports.getAddressSuggestions = async (query) => {
@@ -30,24 +53,15 @@ module.exports.getAddressSuggestions = async (query) => {
     throw new Error("Query too short");
   }
 
-  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=5`;
-
-  const response = await fetch(url, {
-    headers: {
-      'User-Agent': 'TaxiApp/1.0'
-    }
+  const results = await getGeoapifyResults("autocomplete", {
+    text: query.trim(),
+    limit: "5",
   });
 
-  if (!response.ok) {
-    throw new Error(`Nominatim error: ${response.status}`);
-  }
-
-  const data = await response.json();
-
-  return data.map(place => ({
-    label: place.display_name,
-    lat: parseFloat(place.lat),
-    lon: parseFloat(place.lon)
+  return results.map((place) => ({
+    label: place.formatted,
+    lat: Number(place.lat),
+    lon: Number(place.lon),
   }));
 };
 

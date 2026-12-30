@@ -1,8 +1,11 @@
 import { FaAngleDown, FaLocationDot } from "react-icons/fa6";
 import { IoLocationOutline } from "react-icons/io5";
 import { MdPriceChange } from "react-icons/md";
+import { vehicleImages } from "../constants/vehicleImages";
 
 export default function WaitingForDriver({ setWaitingDriver, ride, vehicleType }) {
+  const vehicleImage = vehicleImages[vehicleType] || vehicleImages.taxi;
+
   return (
     <>
       <div className="flex justify-between items-center">
@@ -18,8 +21,8 @@ export default function WaitingForDriver({ setWaitingDriver, ride, vehicleType }
       <div className="flex items-center justify-between my-8">
         <img
           className="h-32 -ml-5"
-          src="https://www.uber-assets.com/image/upload/f_auto,q_auto:eco,c_fill,h_368,w_552/v1597151200/assets/35/7f12f6-b38b-403d-b3ee-84c6c7a3d080/original/Taxi_Yellow.jpg"
-          alt=""
+          src={vehicleImage}
+          alt={vehicleType || "Taxi"}
         />
         <div className="text-right">
           <h4 className="text-lg font-medium">

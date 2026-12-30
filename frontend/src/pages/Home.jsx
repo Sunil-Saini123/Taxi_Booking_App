@@ -54,7 +54,7 @@ const Home = () => {
     const value = e.target.value;
     setPickup(value);
 
-    if (value.trim().length < 2) {
+    if (value.trim().length < 3) {
       setpikupSuggestion([]); // clear previous suggestions
       return;
     }
@@ -64,7 +64,7 @@ const Home = () => {
         `${import.meta.env.VITE_BASE_URL}/maps/suggestions`,
         {
           params: {
-            q: pickup,
+            q: value,
           },
           headers: {
             Authorization: `Bearer ${localStorage.getItem("usertoken")}`,
@@ -81,7 +81,7 @@ const Home = () => {
     const value = e.target.value;
     setDest(value);
 
-    if (value.trim().length < 2) {
+    if (value.trim().length < 3) {
       setdestinationSuggestion([]); // clear previous suggestions
       return;
     }
@@ -91,7 +91,7 @@ const Home = () => {
         `${import.meta.env.VITE_BASE_URL}/maps/suggestions`,
         {
           params: {
-            q: dest,
+            q: value,
           },
           headers: {
             Authorization: `Bearer ${localStorage.getItem("usertoken")}`,

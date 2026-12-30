@@ -7,6 +7,7 @@ import { SocketDataContext } from "../context/SocketContext";
 import { useContext, useEffect, useState } from "react";
 import LiveTracking from "../components/LiveTracking";
 import axios from "axios";
+import { vehicleImages } from "../constants/vehicleImages";
 
 export default function Riding() {
   const location = useLocation();
@@ -100,14 +101,8 @@ export default function Riding() {
         <div className="flex items-center p-1 justify-between">
           <img
             className="h-24 -ml-5"
-            src={
-              type == "taxi"
-                ? "https://www.uber-assets.com/image/upload/f_auto,q_auto:eco,c_fill,h_368,w_552/v1597151200/assets/35/7f12f6-b38b-403d-b3ee-84c6c7a3d080/original/Taxi_Yellow.jpg"
-                : type == "moto"
-                ? "https://www.uber-assets.com/image/upload/f_auto,q_auto:eco,c_fill,h_368,w_552/v1649231091/assets/2c/7fa194-c954-49b2-9c6d-a3b8601370f5/original/Uber_Moto_Orange_312x208_pixels_Mobile.png"
-                : "https://static.vecteezy.com/system/resources/thumbnails/035/175/313/small_2x/thailand-car-isolated-on-background-3d-rendering-illustration-free-png.png"
-            }
-            alt=""
+            src={vehicleImages[type] || vehicleImages.auto}
+            alt={type || "Auto rickshaw"}
           />
           <div className="text-right">
             <h4 className="text-lg font-medium">
