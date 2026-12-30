@@ -68,7 +68,7 @@ module.exports.getDistanceAndTime = async (origin, destination, mode = "driving-
   }
 
   const apiKey = process.env.OpenRouteKey;
-  const url = `https://api.openrouteservice.org/v2/directions/${mode}`;
+  const url = `https://api.heigit.org/openrouteservice/v2/directions/${mode}`;
 
   const routeRes = await fetch(url, {
     method: "POST",
