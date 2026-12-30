@@ -31,8 +31,7 @@ async function getFare(pickup, destination) {
   if (!toCoords) throw new Error(`Destination address not found: ${destination}`);
 
   const apiKey = process.env.OpenRouteKey;
-  const url = `https://api.openrouteservice.org/v2/directions/driving-car`;
-
+  const url = `https://api.heigit.org/openrouteservice/v2/directions/driving-car`;
   const response = await fetch(url, {
     method: "POST",
     headers: {
